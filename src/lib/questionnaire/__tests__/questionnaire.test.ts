@@ -276,7 +276,9 @@ describe('questionnaire detector, parser, and format-preserving exporter', () =>
     expect(wsDraft.getColumn(3).width).toBe(55);
     expect(wsDraft.getCell('D10').value).toBe('Yes');
     expect(wsDraft.getCell('E10').value).toBe('SAML 2.0 SSO is supported on all Enterprise plans.');
+    expect(wsDraft.getCell('E10').alignment?.wrapText).toBe(true);
     expect(wsDraft.getCell('F10').value).toContain('SOC2-Summary.md');
+    expect(wsDraft.getCell('F10').alignment?.wrapText).toBe(true);
     expect(wsDraft.getCell('E12').value).toBe('[NEEDS REVIEW] AES-256 at rest verified; HSM rotation pending.');
     expect(wsDraft.getCell('D10').dataValidation?.formulae?.[0]).toBe("'Lists'!$A$2:$A$5");
 

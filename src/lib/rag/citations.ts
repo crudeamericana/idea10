@@ -24,7 +24,7 @@ export function verifyAndGroundCitations(
   const keptIds = new Set<string>();
   const strippedIds: string[] = [];
 
-  const cleanedAnswer = answerText.replace(CITATION_BRACKET_RE, (full, rawId: string) => {
+  const cleanedAnswer = answerText.replace(CITATION_BRACKET_RE, (_full, rawId: string) => {
     const id = rawId.toUpperCase();
     if (byId.has(id)) {
       keptIds.add(id);

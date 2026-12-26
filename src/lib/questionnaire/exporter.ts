@@ -98,10 +98,22 @@ export async function exportFilledXlsx(
           xlRow.getCell(statusCol).value = vals.status;
         }
         if (answerCol !== null && vals.answer !== '') {
-          xlRow.getCell(answerCol).value = vals.answer;
+          const ansCell = xlRow.getCell(answerCol);
+          ansCell.value = vals.answer;
+          ansCell.alignment = {
+            ...(ansCell.alignment ?? {}),
+            wrapText: true,
+            vertical: ansCell.alignment?.vertical ?? 'top',
+          };
         }
         if (evidenceCol !== null && vals.evidence !== '') {
-          xlRow.getCell(evidenceCol).value = vals.evidence;
+          const evCell = xlRow.getCell(evidenceCol);
+          evCell.value = vals.evidence;
+          evCell.alignment = {
+            ...(evCell.alignment ?? {}),
+            wrapText: true,
+            vertical: evCell.alignment?.vertical ?? 'top',
+          };
         }
         xlRow.commit();
       }

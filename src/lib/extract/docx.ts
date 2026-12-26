@@ -1,3 +1,4 @@
+import type { EvidenceSection } from '../types';
 import type { ExtractResult } from './pdf';
 
 export async function extractDocxEvidence(
@@ -23,7 +24,7 @@ export async function extractDocxEvidence(
       .map((p) => p.trim())
       .filter(Boolean);
 
-    const sections = [];
+    const sections: EvidenceSection[] = [];
     let currentHeading = 'Document';
     let buffer: string[] = [];
     let secIdx = 1;

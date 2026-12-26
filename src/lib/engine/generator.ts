@@ -181,10 +181,15 @@ export async function generateRowAnswer(
 
     // Attach top evidence references even without an LLM so analysts can draft instantly.
     const topCite = availableCitations[0];
+    const snippet = topCite
+      ? topCite.excerpt.length > 280
+        ? `${topCite.excerpt.slice(0, 280).replace(/\s+\S*$/, '').trim()}…`
+        : topCite.excerpt.trim()
+      : '';
     return {
       statusValue: null,
       answerValue: topCite
-        ? `Draft reference from ${topCite.sourceName} (${topCite.locator}): ${topCite.excerpt.slice(0, 280).trim()}`
+        ? `Draft reference from ${topCite.sourceName} (${topCite.locator}): ${snippet}`
         : '',
       evidenceRefValue: buildEvidenceRefString(availableCitations.slice(0, 2)),
       confidence: 'low',
